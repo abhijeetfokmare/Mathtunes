@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz – MathTunes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#F2F0E9" stroke-width="1.8"/>
+            <path d="M6.5 13C8.2 9.2 10.3 9.2 12 13C13.7 16.8 15.8 16.8 17.5 13" stroke="#B9F12F" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">MathTunes</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+        <a href="index.html#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-cta">
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Home</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="quiz-main">
+    <section class="quiz-section">
+      <div class="container">
+        <div class="quiz-header">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>AUDIO EQUATION CHALLENGE</span>
+          </div>
+          <h1 class="quiz-title">Listen &amp; Identify the <span class="lime-accent">Equation.</span></h1>
+          <p class="quiz-subtitle">
+            Play the sound generated from the hidden graph, pick the matching equation, and reveal the plotted curve.
+          </p>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-topbar">
+            <div class="quiz-meta-group">
+              <span class="quiz-step-badge" id="quizStepBadge">Question 1</span>
+              <span class="quiz-score-pill">Score: <strong id="quizScoreText">0</strong></span>
+            </div>
+            <button type="button" id="quizResetBtn" class="btn-listen-pill">Restart Quiz</button>
+          </div>
+
+          <div class="quiz-grid" id="quizActiveView">
+            <div class="quiz-controls-col">
+              <div class="quiz-block">
+                <div class="block-label-row">
+                  <span class="block-label">1. Listen to the mathematical sound</span>
+                  <span class="live-hz-badge" id="quizHzBadge">Ready</span>
+                </div>
+
+                <button type="button" id="quizPlayBtn" class="btn-primary quiz-play-btn" aria-pressed="false">
+                  <span id="quizPlayIcon" aria-hidden="true">&#9654;</span>
+                  <span id="quizPlayText">Play Equation Sound</span>
+                </button>
+
+                <div class="audio-progress-track" aria-hidden="true">
+                  <div class="audio-progress-fill" id="quizProgressFill"></div>
+                </div>
+              </div>
+
+              <div class="quiz-block">
+                <span class="block-label">2. Choose the matching equation</span>
+                <div class="options-grid" id="quizOptionsGrid" role="group" aria-label="Equation Choices"></div>
+              </div>
+
+              <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+
+              <div class="quiz-next-wrap">
+                <button type="button" id="quizNextBtn" class="btn-primary hidden">
+                  <span id="quizNextLabel">Next Question</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="quiz-graph-col">
+              <div class="graph-panel">
+                <div class="graph-panel-header">
+                  <span class="graph-panel-title" id="quizGraphHeading">3. Visual Graph Reveal</span>
+                  <span class="graph-status-pill" id="quizGraphTag">Hidden</span>
+                </div>
+
+                <div class="canvas-stage">
+                  <canvas id="quizCanvas" width="480" height="320" aria-label="Revealed mathematical graph"></canvas>
+                  <div class="graph-veil" id="quizVeil">
+                    <span class="veil-icon" aria-hidden="true">f(x)</span>
+                    <p>Select an equation to unlock the graph and verify your answer.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-summary hidden" id="quizSummaryView">
+            <div class="eyebrow-pill">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>QUIZ COMPLETE</span>
+            </div>
+            <h2 class="summary-score" id="summaryScoreTitle">You scored 0 / 0</h2>
+            <p class="summary-message" id="summaryMessage">
+              Replay the quiz to train your mathematical ear even further.
+            </p>
+            <div class="summary-actions">
+              <button type="button" id="playAgainBtn" class="btn-primary">
+                <span>Play Again</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="index.html" class="btn-secondary">Back to Home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>MathTunes | College Project | Academic Year 2026–27</p>
+    </div>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
